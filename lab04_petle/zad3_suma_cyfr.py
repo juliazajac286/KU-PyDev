@@ -11,3 +11,14 @@
 # Uwaga: liczba 0 ma jedną cyfrę.
 
 # TODO: Twój kod poniżej
+n = int(input("Podaj nieujemną liczbę całkowitą: "))
+suma_cyfr = 0
+liczba_cyfr = 0
+if n == 0:
+    liczba_cyfr = 1
+while n > 0:
+    suma_cyfr += n % 10
+    n //= 10
+    liczba_cyfr += 1
+print(f"Suma cyfr: {suma_cyfr}")
+print(f"Liczba cyfr: {liczba_cyfr}")

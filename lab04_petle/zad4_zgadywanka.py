@@ -16,3 +16,18 @@ import random
 SECRET = int(os.environ.get("SEKRET", random.randint(1, 100)))
 
 # TODO: Twój kod poniżej (pętla while)
+iczba_prob = 0
+while True:
+    guess = input("Zgadnij liczbę (1-100): ")
+    if not guess.isdigit():
+        print("To nie jest liczba")
+        continue
+    guess = int(guess)
+    iczba_prob += 1
+    if guess < SECRET:
+        print("Za mało!")
+    elif guess > SECRET:
+        print("Za dużo!")
+    else:
+        print(f"Brawo! Zgadłeś w {iczba_prob} próbach.")
+        break
