@@ -14,3 +14,26 @@ ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 SHIFT = 3
 
 # TODO: Twój kod poniżej
+
+encrypt = {}
+decrypt = {}
+
+for i in range(len(ALPHABET)):
+    letter = ALPHABET[i]
+    shifted = ALPHABET[(i + SHIFT) % 26]
+
+    encrypt[letter] = shifted
+    decrypt[shifted] = letter
+
+mode = input()
+text = input().lower()
+
+result = ""
+
+for ch in text:
+    if mode == "s":
+        result += encrypt.get(ch, ch)
+    elif mode == "d":
+        result += decrypt.get(ch, ch)
+
+print(result)

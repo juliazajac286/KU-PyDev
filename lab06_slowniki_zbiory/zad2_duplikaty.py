@@ -10,3 +10,20 @@
 # Sprawdzanie  x in seen  w zbiorze jest dużo szybsze niż w liście.
 
 # TODO: Twój kod poniżej
+
+line = input()
+words = line.split()
+
+seen = set()
+unique = []
+
+for word in words:
+    if word not in seen:
+        seen.add(word)
+        unique.append(word)
+
+removed = len(words) - len(unique)
+
+print(f"Bez duplikatów: {' '.join(unique)}")
+print(f"Usunięto: {removed}")
+print(f"Unikalne (alfabetycznie): {' '.join(sorted(seen))}")
