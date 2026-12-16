@@ -1,28 +1,39 @@
+
 """Lab 09 – Zadanie 3 (★): Prosty edytor tekstu."""
 
 
 def read_text(path):
     """Zwraca całą zawartość pliku albo "" gdy plik nie istnieje."""
-    raise NotImplementedError
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read()
+    except FileNotFoundError:
+        return ""
 
 
 def append_line(path, line):
-    """Dopisuje linię na końcu pliku (ze znakiem nowej linii "\\n")."""
-    raise NotImplementedError
+    """Dopisuje linię na końcu pliku (ze znakiem nowej linii "\n")."""
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(line + "\n")
 
 
 def line_count(path):
     """Liczba linii w pliku (0 dla nieistniejącego)."""
-    raise NotImplementedError
+    text = read_text(path)
+    return len(text.splitlines())
 
 
 def replace_word(path, old, new):
-    """Zamienia w pliku wszystkie wystąpienia tekstu old na new.
+    """Zamienia wszystkie wystąpienia tekstu old na new."""
+    text = read_text(path)
 
-    Zapisuje plik z powrotem i zwraca liczbę dokonanych zamian.
-    Wskazówka: text.count(old), text.replace(old, new)
-    """
-    raise NotImplementedError
+    count = text.count(old)
+    text = text.replace(old, new)
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+    return count
 
 
 def main():
