@@ -1,37 +1,35 @@
-"""Lab 10 – Zadanie 4 (☆, dodatkowe): Kursy walut z API Narodowego Banku Polskiego.
 
-Wymaga pakietu zewnętrznego:  pip install requests
-API (bez klucza):  https://api.nbp.pl/api/exchangerates/rates/a/<kod>/?format=json
-Odpowiedź, np.:
-    {"table": "A", "currency": "euro", "code": "EUR",
-     "rates": [{"no": "194/A/NBP/2026", "effectiveDate": "2026-10-06", "mid": 4.3699}]}
-"""
+"""Lab 10 – Zadanie 4 (☆, dodatkowe): Kursy walut z API Narodowego Banku Polskiego."""
 
 URL = "https://api.nbp.pl/api/exchangerates/rates/a/{code}/?format=json"
 
 
 def fetch_json(url):
-    """Pobiera JSON spod adresu (requests.get(url, timeout=10).json())."""
-    import requests  # import tutaj: testy nie wymagają zainstalowanego requests
-    raise NotImplementedError
+    """Pobiera JSON spod podanego adresu."""
+    import requests
+    return requests.get(url, timeout=10).json()
 
 
 def parse_rate(data):
-    """Z odpowiedzi API zwraca krotkę (kod, data, kurs_średni), np. ("EUR", "2026-10-06", 4.3699)."""
-    raise NotImplementedError
+    """Zwraca krotkę (kod, data, kurs średni)."""
+    code = data["code"]
+    day = data["rates"][0]["effectiveDate"]
+    mid = data["rates"][0]["mid"]
+
+    return code, day, mid
 
 
 def get_rate(code, fetch=fetch_json):
-    """Pobiera i parsuje kurs waluty. Kod w adresie MAŁYMI literami.
+    """Pobiera i parsuje kurs waluty."""
+    url = URL.format(code=code.lower())
+    data = fetch(url)
 
-    Parametr fetch pozwala testom podstawić atrapę zamiast prawdziwego internetu.
-    """
-    raise NotImplementedError
+    return parse_rate(data)
 
 
 def convert_pln(amount_pln, rate):
-    """Ile waluty kupisz za amount_pln złotych przy danym kursie."""
-    raise NotImplementedError
+    """Oblicza, ile waluty kupisz za podaną kwotę PLN."""
+    return amount_pln / rate
 
 
 if __name__ == "__main__":

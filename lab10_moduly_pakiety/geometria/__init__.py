@@ -9,3 +9,7 @@ TODO:
      Wskazówka:  from .plaskie import circle_area, rectangle_area, triangle_area
                  from .bryly import ...
 """
+from .plaskie import circle_area, rectangle_area, triangle_area
+from .bryly import sphere_volume, cuboid_volume, cylinder_volume
+
+__version__ = "1.0.0"
