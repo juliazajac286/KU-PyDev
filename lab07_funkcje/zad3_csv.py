@@ -1,35 +1,61 @@
+
 """Lab 07 – Zadanie 3 (★): Analiza danych z pliku CSV.
 
-Plik dane/oceny.csv ma nagłówek:  imie,nazwisko,ocena
+Plik dane/oceny.csv ma nagłówek: imie,nazwisko,ocena
 Ocena studenta to krotka ("Imię Nazwisko", ocena_float).
 """
 import csv
 
 
 def load_grades(path):
-    """Wczytuje plik CSV i zwraca listę krotek, np. [("Anna Kowalska", 4.5), ...].
+    """Wczytuje plik CSV i zwraca listę krotek."""
+    grades = []
 
-    Wskazówka:
-        with open(path, encoding="utf-8", newline="") as f:
-            for row in csv.DictReader(f):
-                row["imie"], row["nazwisko"], row["ocena"]
-    """
-    raise NotImplementedError
+    with open(path, encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            name = row["imie"] + " " + row["nazwisko"]
+            grade = float(row["ocena"])
+            grades.append((name, grade))
+
+    return grades
 
 
 def average(grades):
     """Średnia ocen; dla pustej listy zwraca 0.0."""
-    raise NotImplementedError
+    if not grades:
+        return 0.0
+
+    total = 0
+
+    for name, grade in grades:
+        total += grade
+
+    return total / len(grades)
 
 
 def best(grades):
-    """Zwraca krotkę studenta z najwyższą oceną (przy remisie – pierwszego z listy)."""
-    raise NotImplementedError
+    """Zwraca studenta z najwyższą oceną."""
+    if not grades:
+        return None
+
+    best_student = grades[0]
+
+    for student in grades:
+        if student[1] > best_student[1]:
+            best_student = student
+
+    return best_student
 
 
 def count_passing(grades, threshold=3.0):
-    """Ile ocen jest >= threshold. Parametr ma wartość domyślną 3.0."""
-    raise NotImplementedError
+    """Liczy studentów z oceną >= threshold."""
+    count = 0
+
+    for name, grade in grades:
+        if grade >= threshold:
+            count += 1
+
+    return count
 
 
 def main():
